@@ -51,21 +51,18 @@ The Contributions feature supports collaborative research. In "My Contributions,
 ## Tech Stack
 
 Frontend:
-- React.js
-- Vite
-- Tailwind CSS
+- React.js, Vite, Tailwind CSS
+- `@hpcc-js/wasm-graphviz` (in-browser architecture diagram rendering)
+- `react-quill-new` & `html2pdf.js` (DocSpace rich-text editor & PDF export)
 
 Backend:
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+- Node.js, Express.js, MongoDB, Mongoose
+- `pdf-parse` & `xml2js` (PDF text extraction and arXiv XML parsing)
 
 AI and APIs:
-- ArXiv API
-- Groq API
-- LLaMA Models
-- Gemini API
+- arXiv API & Semantic Scholar Graph API
+- Google Gemini & Groq (LLaMA) multi-key rotation and failover pool (`aiManager`)
+- `citation.doi.org` (DOI citation formatting)
 
 Authentication:
 - JWT-based authentication
@@ -83,17 +80,20 @@ cd Clarion-AI-Research-Pilot
 
 ### 2. Configure Environment Variables
 
-Create a .env file inside the server folder and add the following:
+Copy `server/.env.example` to `server/.env` and fill in your credentials (comma-separated keys are supported for `GEMINI_API_KEY` and `GROQ_API_KEY` pool rotation):
 ```bash
+cp server/.env.example server/.env
+```
+```dotenv
 PORT=5001
+CLIENT_URL=http://localhost:5173
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
-GROQ_API_KEY=your_groq_api_key
 GEMINI_API_KEY=your_gemini_api_key
-LLAMA_CLOUD_API_KEY=your_llama_key
+GROQ_API_KEY=your_groq_api_key
 ```
 
-Ensure all environment variables are properly configured before running the application.
+Optionally copy `client/.env.example` to `client/.env` if your backend runs on a custom URL (`VITE_API_BASE_URL`). Ensure all environment variables are properly configured before running the application.
 
 
 ### 3. Run Backend

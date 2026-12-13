@@ -1,24 +1,34 @@
 # Dependencies
-node_modules//
+node_modules/
 client/node_modules/
 server/node_modules/
 
 # Environment Variables
 .env
+.env.*
 server/.env
+server/.env.*
+client/.env
+client/.env.*
+!.env.example
+!server/.env.example
+!client/.env.example
 
 # Build outputs
 client/dist/
 
-# Logs
+# Logs & temporary outputs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+build_error.txt
+client/build_error.txt
 server/server_error.txt
 server/test_log.txt
 server/test_output.txt
 server/server.log
 server/server_log.txt
+server/temp_content.html
 
 # OS files
 .DS_Store
